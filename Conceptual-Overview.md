@@ -26,7 +26,7 @@ The protocol maintains an **internal state** that is updated on sending/receivin
 4. Next both new & old metadatas receive an additional `transmissionId` field. The protocols `transmissionId` is afterwards incremented by one, giving the next metadata a new transmission id. New metadata will only have one `transmissionId`, while old metadata will have multiple `transmissionId`s.
 5. All metadatas that are send are persisted in an appropriate data structure that keeps track of all their `transmissionIds`. If the data structure is full, the oldest metadata is discarded.
 6. All metadatas that are being sent/retransmitted are wrapped into a `Packet`.
-7. The packet's `ack` & `lastAcks` are set according to the **33 newest** `transmissionId`s that were received in incoming metadatas.
+7. The packet's `ack` & `lastAcks` are set according to the 33 newest `transmissionId`s that were received in incoming metadatas.
 8. The packet is sent.
 
 ## Receiving
