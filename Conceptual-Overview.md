@@ -48,5 +48,6 @@ The protocol maintains an **internal state** that is updated on sending/receivin
 * The `ack` represents a `transmissionId`. It indicates that the `transmissionId` was received.   
 The `lastAcks` field is a bitset that represents `transmissionId`s that are offset by 1 to 33 from the `ack` field. Each set bit indicates that the `transmissionId` at the respective offset was received.   
 For more information, refer to the **Reliable Acks** chapter in the linked article.
-* The word "newest" is used in this text. There is a function, when given two `dataId`s or two `transmissionId`s computes which id is "newer". As ids are only 2 bytes (shorts), we need to wrap-around values that are on the edges of the value range. For more information, refer to the **Handling Sequence Number Wrap-Around** chapter in the linked article.
+* The word "newest" is used in this text. There is a function, when given two `dataId`s or two `transmissionId`s computes which id is "newer". As ids are only 2 bytes (shorts), we need to wrap-around values that are on the edges of the value range.   
+For more information, refer to the **Handling Sequence Number Wrap-Around** chapter in the linked article.
 * In the retransmission section, the term "too old `lastTimeTouched` time value" is used. That has to do with the retransmission time-out, which is implemented based on [TCPs RTO RFC 6298](http://tools.ietf.org/html/rfc6298). Note that more aggressive values are used for the `K` and `G` parameters.
