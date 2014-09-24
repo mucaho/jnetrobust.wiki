@@ -22,10 +22,10 @@ The protocol maintains an **internal state** that is updated on sending/receivin
 1. In case of sending new user-data, the data is wrapped inside a new `MetaData`. In case of retransmits, we already have a `MetaData` instance.
 2. Each time new metadata is sent, it receives an unique id, the `dataId`. The protocols `dataId` is afterwords incremented by one, giving the next new metadata another unique id. If old metadata (read: metadata to-be-retransmitted) is sent, its `dataId` is not changed.
 2. Next both new & old metadatas receive an additional `transmissionId` field. The protocols `transmissionId` is afterwards incremented by one, giving the next metadata a new transmission id. New metadata will only have one `transmissionId`, while old metadata will have multiple `transmissionId`s.
-3. All metadatas that are send are persisted in an appropriate data structure that keeps track of all their `transmissionIds`
-4. Finally all metadatas that are being sent/retransmitted are wrapped into a `Packet`. The packet's `ack` & `lastAcks` are set according to the newest, remote `transmissionId`s that were contained in the received metadatas (see later).
+3. All metadatas that are send are persisted in an appropriate data structure that keeps track of all their `transmissionIds`. If the data structure is full, the oldest metadatas are discarded.
+4. Finally all metadatas that are being sent/retransmitted are wrapped into a `Packet`. The packet's `ack` & `lastAcks` are set according to the newest 33 `transmissionId`s that were received in incoming metadatas.
 5. The packet is sent.
 
 ## RECEIVING
-todo
+1. The packet is received
 
