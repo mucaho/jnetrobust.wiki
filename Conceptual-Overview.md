@@ -6,6 +6,6 @@ Congestion control (referred to as flow control in the article) is only partly i
 # [Protocol Data Unit](http://en.wikipedia.org/wiki/Protocol_data_unit)
 
 The PDU is represented by the [`Packet`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/net/ddns/mucaho/jnetrobust/controller/Packet.java) class in the API, which contains both the **protocol-control information** and the **user data**.   
-Specifically, a `Packet` consists of an `ack` field, a `lastAcks` field and `0 < n < 256` [`Metadata`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/net/ddns/mucaho/jnetrobust/control/Metadata.java)s. Each `Metadata` consists of a `dataId` field, a `transmissionId` field and the actual **user data**.
+Specifically, a `Packet` consists of an `ack` field, a `lastAcks` field and `0 <= n <= 255` [`Metadata`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/net/ddns/mucaho/jnetrobust/control/Metadata.java)s. Each `Metadata` consists of a `dataId` field, a `transmissionId` field and the actual **user data**.
 The following figure illustrates
 
