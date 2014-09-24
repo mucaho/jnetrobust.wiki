@@ -7,5 +7,8 @@ Congestion control is only partly included in the protocol. The application push
 
 The PDU is represented by the [`Packet`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/net/ddns/mucaho/jnetrobust/controller/Packet.java) class in the API, which contains both the **protocol-control information** and the **user data**.   
 Specifically, a `Packet` consists of an `ack` field, a `lastAcks` field and `0 <= n <= 255` [`Metadata`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/net/ddns/mucaho/jnetrobust/control/Metadata.java)s. Each `Metadata` consists of a `dataId` field, a `transmissionId` field and the actual **user data**.
-The following figure illustrates
-
+The following figure illustrates this:
+<p alt="protocol data unit" align="center">
+  <img src="https://raw.githubusercontent.com/mucaho/jnetrobust/gh-pages/images/PDU.png"/>
+</p>
+The packet's size is exactly 11 bytes when transmitting one user data. UDP's packet size is 8 bytes; TCP's packet size is 20 bytes at least. That means when transmitted over UDP, the protocol's packet total size is 19 bytes, which is better than TCP. However, both TCP and this protocol require more space once retransmits are occurring.
