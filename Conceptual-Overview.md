@@ -38,3 +38,12 @@ The protocol maintains an **internal state** that is updated on sending/receivin
 6. The metadata is added to an appropriate data structure that keeps track of received metadatas and their `dataIds`. If the data structure is full, the oldest metadata is discared. If head of the data structure points to the next expected `dataId`, the corresponding metadata is removed and the application is informed about the ordered receipt of the contained user-data.
 7. The user-data is extracted from the metadata.
 8. The application receives the user-data from the protocol.
+
+## Retransmitting
+1. Every time new/old metadata is sent, its `lastTimeTouched` field is updated to the current System time.
+2. Each time the application sends data through the protocol, the protocol checks for metadatas that have a too old `lastTimeTouched` time value.
+3. These metadatas that have a too old `lastTimeTouched` time value are then queued for retransmission.
+
+## Notes
+* The word "newest" is used in this text. There is a function, when given two `dataId`s or two `transmissionId`s computes which id is "newer". As ids are only 2 bytes (shorts), we need to wrap-around values that are on the edges of the value range. For more information, refer to the **Handling Sequence Number Wrap-Around** chapter in the linked article.
+* In the retransmission section, the term "too old `lastTimeTouched` time value" is used. That has to do with the retransmission time-out, which is implemented based on [TCPs RTO RFC 6298](http://tools.ietf.org/html/rfc6298). Note that more aggressive values are used for the `K` and `G` parameters.
