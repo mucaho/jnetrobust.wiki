@@ -12,3 +12,20 @@ The following figure illustrates this:
   <img src="https://raw.githubusercontent.com/mucaho/jnetrobust/gh-pages/images/PDU.png"/>
 </p>
 The packet's size is exactly 11 bytes when transmitting one user data. UDP's packet size is 8 bytes; TCP's packet size is 20 bytes at least. That means when transmitted over UDP, the protocol's packet total size is 19 bytes, which is better than TCP. However, both TCP and this protocol require more space once retransmits are occurring.
+
+# Protocol
+The protocol maintains an **internal state** that is updated on sending/receiving data. This state consists of:
+* `dataId` & collection of **received datas** with their `dataId`s
+* `transmissionId` & collection of **sent datas** with all of their `transmissionId`s
+
+## SENDING
+1. In case of sending new user-data, the data is wrapped inside a new `MetaData`. In case of retransmits, we already have a `MetaData` instance.
+2. Each time new metadata is sent, it receives an unique id, the `dataId`. The protocols `dataId` is afterwords incremented by one, giving the next new metadata another unique id. If old metadata (read: metadata to-be-retransmitted) is sent, its `dataId` is not changed.
+2. Next both new & old metadatas receive an additional `transmissionId` field. The protocols `transmissionId` is afterwards incremented by one, giving the next metadata a new transmission id. New metadata will only have one `transmissionId`, while old metadata will have multiple `transmissionId`s.
+3. All metadatas that are send are persisted in an appropriate data structure that keeps track of all their `transmissionIds`
+4. Finally all metadatas that are being sent/retransmitted are wrapped into a `Packet`. The packet's `ack` & `lastAcks` are set according to the newest, remote `transmissionId`s that were contained in the received metadatas (see later).
+5. The packet is sent.
+
+## RECEIVING
+todo
+
