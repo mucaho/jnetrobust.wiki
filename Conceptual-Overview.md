@@ -34,7 +34,7 @@ The protocol maintains an **internal state** that is updated on sending/receivin
 2. The packet's `ack` & `lastAck` fields are examined. They point to the `transmissionId`s of metadatas that were received at the other end, thus these acknowledged metadatas are removed from the collection of sent metadatas.
 3. The metadatas are unwrapped from the packet.
 4. Each matadata is examined. 
-5. The metadata's `transmissionId` is used to update the `ack` & `lastAcks` fields of the protocol (see step 5 of sending).
+5. The metadata's `transmissionId` is used to update the `ack` & `lastAcks` fields of the protocol (see step 7 of sending).
 6. The metadata is added to an appropriate data structure that keeps track of received metadatas and their `dataIds`. If the data structure is full, the oldest metadata is discared. If head of the data structure points to the next expected `dataId`, the corresponding metadata is removed and the application is informed about the ordered receipt of the contained user-data.
 7. The user-data is extracted from the metadata.
 8. The application receives the user-data from the protocol.
