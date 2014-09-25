@@ -6,7 +6,7 @@ The protocol applies congestion control only when retransmitting data. It does n
 # [Protocol Data Unit](http://en.wikipedia.org/wiki/Protocol_data_unit)
 
 The PDU is represented by the [`Packet`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/net/ddns/mucaho/jnetrobust/controller/Packet.java) class in the API, which contains both the **protocol-control information** and the **user data**.   
-Specifically, a `Packet` consists of an `ack` field, a `lastAcks` field and `0 <= n <= 255` [`Metadata`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/net/ddns/mucaho/jnetrobust/control/Metadata.java)s. Each `Metadata` consists of a `dataId` field, its **newest** `transmissionId` field and the actual **user data**.
+Specifically, a `Packet` consists of a `transmissionAck` field, a `precedingTransmissionAcks` field and `0 <= n <= 255` [`Metadata`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/net/ddns/mucaho/jnetrobust/control/Metadata.java)s. Each `Metadata` consists of a `dataId` field, its **newest** `transmissionId` field and the actual **user data**.
 The following figure illustrates this:
 <p alt="protocol data unit" align="center">
   <img src="https://raw.githubusercontent.com/mucaho/jnetrobust/gh-pages/images/PDU.png"/>
@@ -17,7 +17,7 @@ The packet's size is exactly 11 bytes when transmitting one user data. UDP's pac
 The protocol maintains an **internal state** that is updated on sending/receiving data. This state consists of:
 * `dataId` & collection of **received datas** with their `dataId`s
 * `transmissionId` & collection of **sent datas** with all of their `transmissionId`s
-* `ack` & `lastAcks`
+* `transmissionAck` & `precedingTransmissionAcks`
 
 ## Sending
 1. The application passes the user-data to the protocol.
@@ -26,15 +26,15 @@ The protocol maintains an **internal state** that is updated on sending/receivin
 4. Next both new & old metadatas receive an additional `transmissionId` field. The protocols `transmissionId` is afterwards incremented by one, giving the next metadata a new transmission id. New metadata will only have one `transmissionId`, while old metadata will have multiple `transmissionId`s.
 5. All metadatas that are send are persisted in an appropriate data structure that keeps track of all their `transmissionIds`. If the data structure is full, the oldest metadata is discarded.
 6. All metadatas that are being sent/retransmitted are wrapped into a `Packet`.
-7. The packet's `ack` & `lastAcks` are set according to the 33 newest `transmissionId`s that were received in incoming metadatas.
+7. The packet's `transmissionAck` & `precedingTransmissionAcks` are set according to the 33 newest `transmissionId`s that were received in incoming metadatas.
 8. The packet is sent.
 
 ## Receiving
 1. The packet is received
-2. The packet's `ack` & `lastAck` fields are examined. They point to the `transmissionId`s of metadatas that were received at the other end, thus these acknowledged metadatas are removed from the collection of sent metadatas.
+2. The packet's `transmissionAck` & `precedingTransmissionAcks` fields are examined. They point to the `transmissionId`s of metadatas that were received at the other end, thus these acknowledged metadatas are removed from the collection of sent metadatas.
 3. The metadatas are unwrapped from the packet.
 4. Each matadata is examined. 
-5. The metadata's `transmissionId` is used to update the `ack` & `lastAcks` fields that will be used for the next sent packet (see step 7 of sending).
+5. The metadata's `transmissionId` is used to update the `transmissionAck` & `precedingTransmissionAcks` fields that will be used for the next sent packet (see step 7 of sending).
 6. The metadata is added to an appropriate data structure that keeps track of received metadatas and their `dataIds`. If the data structure is full, the oldest metadata is discared. If head of the data structure points to the next expected `dataId`, the corresponding metadata is removed and the application is informed about the ordered receipt of the contained user-data.
 7. The user-data is extracted from the metadata.
 8. The application receives the user-data from the protocol.
@@ -45,8 +45,8 @@ The protocol maintains an **internal state** that is updated on sending/receivin
 3. These metadatas that have a too old `lastTimeTouched` time value are then queued for retransmission.
 
 ## Notes
-* The `ack` represents a `transmissionId`. It indicates that the `transmissionId` was received.   
-The `lastAcks` field is a bitset that represents `transmissionId`s that are offset by 1 to 33 from the `ack` field. Each set bit indicates that the `transmissionId` at the respective offset was received.   
+* The `transmissionAck` represents a `transmissionId`. It indicates that the `transmissionId` was received.   
+The `precedingTransmissionAcks` field is a bitset that represents `transmissionId`s that are offset by 1 to 33 from the `transmissionAck` field. Each set bit indicates that the `transmissionId` at the respective offset was received.   
 For more information, refer to the **Reliable Acks** chapter in the linked article.
 * The word "newest" is used in this text. There is a function, when given two `dataId`s or two `transmissionId`s computes which id is "newer". As ids are only 2 bytes (shorts), we need to wrap-around values that are on the edges of the value range.   
 For more information, refer to the **Handling Sequence Number Wrap-Around** chapter in the linked article.
