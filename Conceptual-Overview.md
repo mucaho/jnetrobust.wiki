@@ -41,7 +41,7 @@ The protocol maintains an **internal state** that is updated on sending/receivin
 
 ## Retransmitting
 1. Every time new/old metadata is sent, its `lastTimeTouched` field is updated to the current System time.
-2. Each time the application sends data through the protocol, the protocol checks for metadatas that have a too old `lastTimeTouched` time value.
+2. Each time the application sends data through the protocol, the protocol checks for unacknowledged metadatas that have a too old `lastTimeTouched` time value.
 3. These metadatas that have a too old `lastTimeTouched` time value are then queued for retransmission.
 
 ## Notes
