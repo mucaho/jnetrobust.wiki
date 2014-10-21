@@ -1,1 +1,0 @@
-* Investigate [fast retransmit](http://en.wikipedia.org/wiki/Fast_retransmit) -> resend packets that are missing in `lastAcks` field: this could work if we send at @ 10 Hz (every 100ms), but does not make sense if we send @ 120 Hz (every 9 ms), as due to jitter many packets get send before the out of order packet arrives
