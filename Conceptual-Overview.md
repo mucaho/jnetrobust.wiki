@@ -5,8 +5,8 @@ The protocol applies congestion control only when retransmitting data. It does n
 
 # [Protocol Data Unit](http://en.wikipedia.org/wiki/Protocol_data_unit)
 
-The PDU is represented by the [`Packet`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/net/ddns/mucaho/jnetrobust/controller/Packet.java) class in the API, which contains both the **protocol-control information** and the **user data**.   
-Specifically, a `Packet` consists of a `transmissionAck` field, a `precedingTransmissionAcks` field and `0 <= n <= 255` [`Metadata`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/net/ddns/mucaho/jnetrobust/control/Metadata.java)s. Each `Metadata` consists of a `dataId` field, its **newest** `transmissionId` field and the actual **user data**.
+The PDU is represented by the [`Packet`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/com/github/mucaho/jnetrobust/controller/Packet.java) class in the API, which contains both the **protocol-control information** and the **user data**.   
+Specifically, a `Packet` consists of a `transmissionAck` field, a `precedingTransmissionAcks` field and `0 <= n <= 255` [`Metadata`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/com/github/mucaho/jnetrobust/control/Metadata.java)s. Each `Metadata` consists of a `dataId` field, its **newest** `transmissionId` field and the actual **user data**.
 The following figure illustrates this:
 <p alt="protocol data unit" align="center">
   <img src="https://raw.githubusercontent.com/mucaho/jnetrobust/gh-pages/images/PDU.png"/>
