@@ -4,5 +4,5 @@ This is the preferred way to get your feet wet and be introduced to the protocol
 * If you need more flexibility, you can configure a [`Protocol`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/com/github/mucaho/jnetrobust/Protocol.java) instance instead and manage network communication & serialization yourself.
 
 **That's it!**    
-The rest of API relevant classes are used in constructing a `Protocol` instance; these are located in the [`jnetrobust` root package](https://github.com/mucaho/jnetrobust/tree/master/jnetrobust-core/src/main/java/net/ddns/mucaho/jnetrobust).   
+The rest of API relevant classes are used in constructing a `Protocol` instance; these are located in the [`jnetrobust` root package](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/com/github/mucaho/jnetrobust).   
 The subpackages are not part of the public API and should not concern you, unless you intend to improve jnetrobust.
