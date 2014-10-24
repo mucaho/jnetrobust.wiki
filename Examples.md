@@ -4,4 +4,10 @@ All examples are located in the [jnetrobust.example package](https://github.com/
 
 * [UnidirectionalMain](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-samples/src/main/java/com/github/mucaho/jnetrobust/example/simple/UnidirectionalMain.java): This examples demonstrates unidirectional communication between a sender that sends data and a receiver that just acknowledges the receipt of data. The impact of the emulated, bad network conditions is shown in the output.
 
-* [SynchronizationMain](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-samples/src/main/java/com/github/mucaho/jnetrobust/example/advanced/SynchronizationMain.java) is an advanced example showcasing two clients and a server communicating the position of their controlled object to each other. The communication is once again affected by emulated, bad network conditions. The server is relaying communication between the clients. Remotely controlled objects are displayed using different synchronization strategies: `UPDATE_TO_NEWEST_POSITION`, `UPDATE_TO_ORDERED_POSITION` & `UPDATE_TO_RECEIVED_POSITION`. The different synchronization strategies significantly affect the appearance of these remotely controlled objects. (Yes, there are some ueber advanced graphics :) )
+* [SynchronizationMain](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-samples/src/main/java/com/github/mucaho/jnetrobust/example/advanced/SynchronizationMain.java) is an advanced example showcasing two clients and a server communicating the position of their controlled object to each other. The communication is once again affected by emulated, bad network conditions. The server is relaying communication between the clients. Remotely controlled objects are displayed using different synchronization strategies: `UPDATE_TO_NEWEST_POSITION`, `UPDATE_TO_ORDERED_POSITION` & `UPDATE_TO_RECEIVED_POSITION`. Use the **arrow keys** to control each host's object.
+
+This is a screenshot taken from `SynchronizationMain`:
+
+<p alt="API Overview" align="center">
+  <img src="https://raw.githubusercontent.com/mucaho/jnetrobust/gh-pages/images/JNetRobust_Synchronization.png"/>
+</p>
