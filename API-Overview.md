@@ -1,5 +1,5 @@
 You can choose between two ways of using JNetRobust:
-* [`DefaultHost`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-samples/src/main/java/com/github/mucaho/jnetrobust/example/DefaultHost.java) abstracts away much of the protocol's functionality with a default configuration, and sets-up a [`DatagramChannel`](http://docs.oracle.com/javase/7/docs/api/java/nio/channels/DatagramChannel.html) for sending/receiving data, as well as a [`Kryo`](https://github.com/EsotericSoftware/kryo) instance for serialization.   
+* [`ProtocolHost`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-samples/src/main/java/com/github/mucaho/jnetrobust/example/ProtocolHost.java) abstracts away much of the protocol's functionality with a default configuration, and sets-up a [`DatagramChannel`](http://docs.oracle.com/javase/7/docs/api/java/nio/channels/DatagramChannel.html) for sending/receiving data, as well as a [`Kryo`](https://github.com/EsotericSoftware/kryo) instance for serialization.   
 This is the preferred way to get your feet wet and be introduced to the protocol.
 * If you need more flexibility, you can configure a [`Protocol`](https://github.com/mucaho/jnetrobust/blob/master/jnetrobust-core/src/main/java/com/github/mucaho/jnetrobust/Protocol.java) instance instead and manage network communication & serialization yourself.
 
