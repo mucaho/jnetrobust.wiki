@@ -1,5 +1,5 @@
 # Disclaimer
-The protocol is based on Glenn Fiedler's [excellent article](http://gafferongames.com/networking-for-game-programmers/reliability-and-flow-control/) about building [reliability](http://en.wikipedia.org/wiki/Reliability_%28computer_networking%29) & [congestion-control](http://en.wikipedia.org/wiki/Network_congestion) on top of UDP.    
+The protocol is based on Glenn Fiedler's [excellent article](http://gafferongames.com/networking-for-game-programmers/reliability-and-flow-control/) about building [reliability](http://en.wikipedia.org/wiki/Reliability_%28computer_networking%29) & [congestion-control](http://en.wikipedia.org/wiki/Network_congestion#Congestion_control) on top of UDP.    
 However, I have modified/extended the proposed concepts, so that the protocol itself handles retransmission of data, as well as unique ordering of data across multiple (re)transmissions.   
 The protocol applies congestion control only when retransmitting data. It does not apply congestion control when sending new data, as the application pushes the data to the protocol when it desires. (In future protocol should inform application about congested state).
 
