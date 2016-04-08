@@ -46,7 +46,7 @@ The protocol maintains an **internal state** that is updated on sending/receivin
 
 ## Notes
 * The `transmissionAck` represents a `transmissionId`. It indicates that the `transmissionId` was received.   
-The `precedingTransmissionAcks` field is a bitset that represents `transmissionId`s that are offset by 1 to 33 from the `transmissionAck` field. Each set bit indicates that the `transmissionId` at the respective offset was received.   
+The `precedingTransmissionAcks` field is a bitset that represents `transmissionId`s that are offset by 1 to 33 from the `transmissionAck` field. Each set bit indicates that the `transmissionId` at the respective offset was received. This bitset is also known as an Ack vector.   
 For more information, refer to the **Reliable Acks** chapter in the linked article.
 * The word "newest" is used in this text. There is a function, when given two `dataId`s or two `transmissionId`s computes which id is "newer". As ids are only 2 bytes (shorts), we need to wrap-around values that are on the edges of the value range.   
 For more information, refer to the **Handling Sequence Number Wrap-Around** chapter in the linked article.
