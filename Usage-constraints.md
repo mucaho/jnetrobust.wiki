@@ -1,5 +1,6 @@
 ### Intricacies when using JNetRobust:
 * Sender and receiver must send data at a fixed rate to each other
+  * Both must send at the same rate for the congestion control to work
   * Rate can be as slow as needed, but must not be faster than 120Hz (every ~9ms)
 * Communication may be unidirectional, in which case the receiver must respond with empty, acknowledgement-only packets
 * Broadcast / multicast is not supported
