@@ -40,9 +40,17 @@ The protocol maintains an **internal state** that is updated on sending/receivin
 8. The application receives the user-data from the protocol.
 
 ## Retransmitting
+Retransmission is done when either one of the following conditions trigger:
+
+### Timeout-based retransmission
 1. Every time new/old metadata is sent, its `lastTimeTouched` field is updated to the current System time.
 2. Each time the application sends data through the protocol, the protocol checks for unacknowledged metadatas that have a too old `lastTimeTouched` time value.
 3. These metadatas that have a too old `lastTimeTouched` time value are then queued for retransmission.
+
+### Retransmission for unacknowledged "holes"
+1. Each time the application sends data through the protocol, the set of all previously sent metadatas is looked at.
+2. The protocol compares all sent, unacknowledged metadatas against the newest metadata has been sent and acknowledged successfully.
+3. These unacknowledged metadatas that are much older than the newest acknowledged metadata are then queued for retransmission.
 
 ## Notes
 * The `transmissionAck` represents a `transmissionId`. It indicates that the `transmissionId` was received.   
@@ -51,3 +59,4 @@ For more information, refer to the **Reliable Acks** chapter in the linked artic
 * The word "newest" is used in this text. There is a function, when given two `dataId`s or two `transmissionId`s computes which id is "newer". As ids are only 2 bytes (shorts), we need to wrap-around values that are on the edges of the value range.   
 For more information, refer to the **Handling Sequence Number Wrap-Around** chapter in the linked article.
 * In the retransmission section, the term "too old `lastTimeTouched` time value" is used. This is the retransmission time-out, which is implemented based on [TCPs RTO RFC 6298](http://tools.ietf.org/html/rfc6298). Note that more aggressive values are used for the `K` and `G` parameters. However, instead of exponential backoff, a linear backoff retransmission timeout is used. Furthermore, the minimum RTO is set to 200ms. These modifications are proposed in ["Petlund, A., Beskow, P., Pedersen, J. et al. Improving SCTP retransmission delays for time-dependent thin streams"](https://link.springer.com/article/10.1007/s11042-009-0286-8).
+* In the retransmission section, the term "much older unacknowledged metadata than the newest acknowledged metadata" is used. This is referring to the fast retransmit mechanism, which is implemented based on [TCPs SACK Loss Recovery RFC 6675](https://tools.ietf.org/html/rfc6675). However, as an additional restriction to when fast retransmission occurs, the transmission time difference between the newest, acknowledged and older, unacknowledged data must be larger than K * RTT Variation, in order to prevent spurious retransmits under fluctuating network conditions.
